@@ -1,52 +1,240 @@
 {
-    "section-blur": {
-        "type": "section",
-        "description": "Blur"
+  "layout": {
+    "type": "layout",
+    "pages": [
+      "page1",
+      "page2"
+    ],
+    "page1": {
+      "type": "page",
+      "title": "Settings",
+      "sections": [
+        "section-general",
+        "section-general2",
+        "section-general3",
+        "section-menus",
+        "section-notifications"
+      ]
     },
-    "backgd-blur-menus": {
-      "type": "switch",
-      "default": true,
-      "description": "Popup menus"
+    "page2": {
+      "type": "page",
+      "title": "About",
+      "sections": [
+        "section-about"
+      ]
     },
-    "backgd-blur-notifications": {
-      "type": "switch",
-      "default": true,
-      "description": "Notifications"
+    "section-general": {
+      "type": "section",
+      "title": "Enable settings",
+      "keys": [
+        "backgd-blur-menus"
+      ]
     },
-    "backgd-blur-level": {
-        "type": "scale",
-        "default": 6,
-        "min": 1,
-        "max": 24,
-        "step": 1,
-        "description": "Blur strength"
+    "section-general2": {
+      "type": "section",
+      "title": "",
+      "keys": [
+        "backgd-blur-notifications"
+      ]
     },
-    "use-theme-colors": {
-        "type": "combobox",
-        "default": "Simple blur",
-        "description": "Surface style",
-        "options": {
-            "Simple blur": "disabled",
-            "Glass pane": "pane",
-            "Tempered glass": "tempered"
-        }
+    "section-general3": {
+      "type": "section",
+      "title": "",
+      "dependency": "backgd-blur-menus",
+      "keys": [
+        "backgd-blur-panels",
+        "panels-description"
+      ]
     },
-    "section-dim": {
-        "type": "section",
-        "description": "Dimming"
+    "section-menus": {
+      "type": "section",
+      "title": "Popup menus",
+      "dependency": "backgd-blur-menus",
+      "keys": [
+        "surface-style-menus",
+        "light-refraction-menus",
+        "backgd-blur-strength-menus",
+        "margin-popup-menus"
+      ]
     },
-    "backgd-dim": {
-      "type": "switch",
-      "default": true,
-      "description": "Enable background dimming for dialog boxes"
+    "section-notifications": {
+      "type": "section",
+      "title": "Notifications",
+      "dependency": "backgd-blur-notifications",
+      "keys": [
+        "surface-style-notifications",
+        "light-refraction-notifications",
+        "backgd-blur-strength-notifications"
+      ]
     },
-    "backgd-dim-level": {
-        "type": "scale",
-        "default": 7,
-        "min": 1,
-        "max": 9,
-        "step": 1,
-        "dependency": "backgd-dim",
-        "description": "Dimming level"
+    "section-about": {
+      "type": "section",
+      "title": "Information",
+      "keys": [
+        "about-label",
+        "website_btn",
+        "issue_btn",
+        "donate_btn"
+      ]
+    }
+  },
+  "backgd-blur-menus": {
+    "type": "switch",
+    "default": true,
+    "description": "Popup menus"
+  },
+  "backgd-blur-panels": {
+    "type": "switch",
+    "default": false,
+    "description": "Match the panels surface style to the popup menus"
+  },
+  "panels-description": {
+    "type": "label",
+    "dependency" : "backgd-blur-panels",
+    "description": "The applets “Grouped window list” and “Workspace switcher” have an issue with this option enabled. Install the modified versions (included in the archive). "
+  },
+  "backgd-blur-notifications": {
+    "type": "switch",
+    "default": true,
+    "description": "Notifications"
+  },
+  "surface-style-menus": {
+    "type": "combobox",
+    "default": "disabled",
+    "description": "Surface style",
+    "options": {
+      "current theme": "disabled",
+      "glass pane": "pane",
+      "plexiglass": "plexi",
+      "tempered glass": "tempered",
+      "oxygen": "oxygen"
+    }
+  },
+  "surface-style-notifications": {
+    "type": "combobox",
+    "default": "disabled",
+    "description": "Surface style",
+    "options": {
+      "current theme": "disabled",
+      "glass pane": "pane",
+      "plexiglass": "plexi",
+      "tempered glass": "tempered",
+      "oxygen": "oxygen"
+    }
+  },
+  "backgd-blur-strength-menus": {
+    "type": "scale",
+    "default": 4,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "description": "Blur strength"
+  },
+  "margin-popup-menus": {
+    "type": "scale",
+    "default": 6,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "description": "Margin"
+  },
+  "light-refraction-menus": {
+    "type": "combobox",
+    "default": "frost.webp",
+    "description": "Light refraction",
+    "options": {
+      "no refraction": "none",
+      "frost": "frost.webp",
+      "frost 2": "frost2.webp",
+      "black ice": "black_ice.webp",
+      "frozen": "frozen.webp",
+      "frozen 2": "frozen2.webp",
+      "ice": "ice.webp",
+      "underwater": "underwater.webp",
+      "mosaic": "mosaic.webp",
+      "crystal": "crystal.webp",
+      "glass brick": "glass_brick.webp",
+      "squares": "squares.webp",
+      "leather": "leather.webp",
+      "bricks": "bricks.webp",
+      "light rain": "rain.webp",
+      "downpour": "downpour.webp",
+      "lake": "lake.webp",
+      "pool": "pool.webp",
+      "diamonds": "diamonds.webp",
+      "cubes": "cubes.webp",
+      "hex": "hex.webp",
+      "bee clusters": "bee.webp",
+      "bee clusters 2": "bee2.webp",
+      "magma": "magma.webp",
+      "Vincent": "vincent.webp",
+      "plexiglass": "plexiglass.webp",
+      "plexiglass 2": "plexiglass2.webp",
+      "plexiglass 3": "plexiglass3.webp",
+      "plexiglass 4": "plexiglass4.webp"
+    }
+  },
+  "backgd-blur-strength-notifications": {
+    "type": "scale",
+    "default": 4,
+    "min": 0,
+    "max": 24,
+    "step": 1,
+    "description": "Blur strength"
+  },
+  "light-refraction-notifications": {
+    "type": "combobox",
+    "default": "frost.webp",
+    "description": "Light refraction",
+    "options": {
+      "no refraction": "none",
+      "frost": "frost.webp",
+      "frost 2": "frost2.webp",
+      "black ice": "black_ice.webp",
+      "frozen": "frozen.webp",
+      "frozen 2": "frozen2.webp",
+      "ice": "ice.webp",
+      "underwater": "underwater.webp",
+      "mosaic": "mosaic.webp",
+      "crystal": "crystal.webp",
+      "glass brick": "glass_brick.webp",
+      "squares": "squares.webp",
+      "leather": "leather.webp",
+      "bricks": "bricks.webp",
+      "light rain": "rain.webp",
+      "downpour": "downpour.webp",
+      "lake": "lake.webp",
+      "pool": "pool.webp",
+      "diamonds": "diamonds.webp",
+      "cubes": "cubes.webp",
+      "hex": "hex.webp",
+      "bee clusters": "bee.webp",
+      "bee clusters 2": "bee2.webp",
+      "magma": "magma.webp",
+      "Vincent": "vincent.webp",
+      "plexiglass": "plexiglass.webp",
+      "plexiglass 2": "plexiglass2.webp",
+      "plexiglass 3": "plexiglass3.webp",
+      "plexiglass 4": "plexiglass4.webp"
+    }
+  },
+  "about-label": {
+    "type": "label",
+    "description": "Semabe Theme Blur\n\nversion: 1.5"
+  },
+  "website_btn": {
+    "type": "button",
+    "description": "Website",
+    "callback": "btn_website_pressed"
+  },
+    "issue_btn": {
+        "type": "button",
+        "description": "Report an issue",
+        "callback": "btn_issue_pressed"
+    },
+    "donate_btn": {
+        "type": "button",
+        "description": "Donate",
+        "callback": "btn_donate_pressed"
     }
 }
